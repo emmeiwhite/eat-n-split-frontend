@@ -16,12 +16,20 @@ export default function TabsComponent() {
       </div>
 
       <section className="mt-10">
-        {cards.map((card: Card) => (
-          <CardComponent
-            card={card}
-            key={card.heading}
-          />
-        ))}
+        {cards.map((card: Card, index: number) => {
+          return (
+            <>
+              {activeTab === index ? (
+                <CardComponent
+                  card={card}
+                  key={card.heading}
+                />
+              ) : (
+                ''
+              )}
+            </>
+          )
+        })}
       </section>
     </>
   )
