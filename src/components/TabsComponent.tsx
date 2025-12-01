@@ -36,18 +36,21 @@ export default function TabsComponent() {
       <section className="mt-10">
         {tabsData.map((card: Card, index: number) => {
           return (
-            <>
-              {activeTab === index ? (
+            <div key={card.heading}>
+              {activeTab < 3 ? (
                 <CardComponent
                   card={card}
-                  key={card.heading}
+                  activeTab={activeTab}
+                  index={index}
                 />
               ) : (
                 ''
               )}
-            </>
+            </div>
           )
         })}
+
+        {activeTab === 3 ? <p>I am a different component</p> : ''}
       </section>
     </>
   )
