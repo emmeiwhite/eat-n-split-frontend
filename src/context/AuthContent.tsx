@@ -24,5 +24,33 @@ function AuthProvider({
   const [user, setUser] = useState<User | null>(null)
   const [loading, setLoading] = useState<boolean>(true)
 
+  // Hydrate on mount - calls GET /api/auth/me
+
+  useEffect(() => {
+    let mounted = true
+
+    const load = async () => {
+      try {
+        const res = await api.get('/api/auth/me') // backend must read session cookie
+        if (mounted) setUser(res.data.user)
+      } catch (error) {
+        //   not logged in or session invalid
+        if (mounted) setUser(null)
+      } finally {
+        if (mounted) setLoading(false)
+      }
+    }
+
+    load()
+
+    //   Cleanup function
+    return () => {
+      mounted = false
+    }
+  })
+
+  // B) Behaviour
+  async function login(email: string, password: string) {}
+
   return <AuthContext.Provider>{children}</AuthContext.Provider>
 }
