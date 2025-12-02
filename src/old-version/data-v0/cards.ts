@@ -1,4 +1,4 @@
-import type { Card } from '../old-version/types'
+import type { Card } from './../types'
 export const tabsData: Card[] = [
   {
     heading: 'Overview',

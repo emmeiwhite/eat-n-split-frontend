@@ -1,5 +1,4 @@
 import { useState } from 'react'
-import TabsComponent from './components-v0/TabsComponent'
 
 function App() {
   const [value, setValue] = useState(0)
@@ -13,7 +12,7 @@ function App() {
   // By Default message is invoked on each re-render
   return (
     <main className="min-h-screen px-5 py-5">
-      <TabsComponent />
+      {/* <TabsComponent /> */}
 
       <div className="mt-6">
         <p>Value: {value}</p>
