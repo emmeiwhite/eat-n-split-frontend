@@ -1,6 +1,6 @@
 import { useState } from 'react'
 
-export default function Register() {
+export default function RegisterPage() {
   const [form, setForm] = useState({
     name: '',
     email: '',
@@ -16,7 +16,7 @@ export default function Register() {
   }
 
   return (
-    <div style={{ padding: '20px' }}>
+    <div className="p-5">
       <h2>Register</h2>
 
       <form onSubmit={handleSubmit}>
